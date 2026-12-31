@@ -1,0 +1,717 @@
+{
+  "_comment": [
+    "Where each staged hook is installed, machine-readable, so hook_drift can",
+    "ask every target whether it still matches. The prose table in INSTALL.md",
+    "records the install steps and the hash each copy was edited from; this",
+    "file records only the targets, because a comparison has to be run and a",
+    "table cannot be.",
+    "",
+    "Coverage is this list and nothing cross-checks it against the minds the",
+    "gateway knows, so a mind added without an entry here is unchecked and the",
+    "report still says clean. It also covers rotation_check.py only, not the",
+    "rotation_fire.py / rotation_state.py companions beside it.",
+    "",
+    "mind is a label for the report only. What a deployed copy is allowed to",
+    "differ in - its <MIND>_PROJECT_ROOT variable and that variable's default",
+    "- hook_drift reads out of each file itself, because each side has to be",
+    "normalized against its own identity rather than the other's. A copy",
+    "declaring neither is compared byte for byte and the report says so.",
+    "",
+    "A target with \"source\": \"hive\" is staged in the hive-mind checkout named by \"hive_dir\" (or --hive-dir): Stash runs the hive's own tracked programs, which this repository does not hold a copy of. Its staged path is relative to that folder and may not leave it, so the list cannot aim a read or an install at any other file. Her hook file is minds/stash/hooks/hooks.json, outside the folder the hive's checks read.",
+    "Stash's after-turn saver (minds/stash/hooks/auto_remember.sh) is the hive's tracked saver. It reads her turn log through the log reader in her own .dsh/hooks folder, so it stays her entry in her Stop hook (hooks.json) unchanged. Her per-message wrapper (stash/contextual_retrieval.sh) is one mind's own pinned copy, not a shared program.",
+    "The after-turn saver of every mind of the dsh kind whose hook file names the shell saver (Bob and Cypher run it; Ada, Bilby and Nagatha carry a copy in their .dsh/hooks that runs if they are ever switched to dsh) is compared with the hive's tracked saver, as Stash's is. Hatch, Optimo, Sprocket and Torque run the dsh saver auto_remember.py, which the hive's own check (dsh_hooks --check) covers.",
+    "Every after-turn saver, notes module and log reader installed under a mind's hooks folder is listed, whichever harness the mind runs on, each compared with the hive's tracked copy. The rows for Skippy, Mordecai and Hex are written from the operator's notes of 5 December 2026 (his install of the savers and his check's list of the same evening) and not seen by the person who wrote them: if a path here is wrong the check reports that row as missing, never as clean. Mordecai has no codex saver anywhere and Hex's codex folder has no notes module, so those rows are not listed. The row for ~/.codex/hooks/auto_remember.sh is Skippy's by the operator's words, although the rotation row beside it in the same folder is labelled Mordecai's; the label is for the report only. The hive's own check (prompt_hooks --check, dsh_hooks --check) covers the hive's machine."
+  ],
+  "targets": [
+    {
+      "staged": "claude/rotation_check.py",
+      "host": "local",
+      "path": "~/.claude/hooks/rotation_check.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "claude/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.claude/hooks/rotation_check.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "claude/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.claude/hooks/rotation_check.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "claude/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.claude/hooks/rotation_check.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "claude/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.claude/hooks/rotation_check.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "claude/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.claude/hooks/rotation_check.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "codex/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.codex/hooks/rotation_check.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "mordecai-codex/rotation_check.py",
+      "host": "local",
+      "path": "~/.codex/hooks/rotation_check.py",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.dsh/hooks/rotation_check.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "${HEX_HOST}",
+      "path": "~/hive-edge-mind-hex/minds/hex/.dsh/hooks/rotation_check.py",
+      "mind": "HEX"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.dsh/hooks/rotation_check.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.dsh/hooks/rotation_check.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.dsh/hooks/rotation_check.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.dsh/hooks/rotation_check.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "codex/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.codex/hooks/rotation_check.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "codex/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.codex/hooks/rotation_check.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "codex/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.codex/hooks/rotation_check.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "codex/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.codex/hooks/rotation_check.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "codex/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.codex/hooks/rotation_check.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "dsh/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-mordecai/minds/mordecai/.dsh/hooks/rotation_check.py",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "claude/subagent_report.py",
+      "host": "local",
+      "path": "~/.claude/hooks/subagent_report.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "codex/subagent_report.py",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.codex/hooks/subagent_report.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "dsh/subagent_report.py",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.dsh/hooks/subagent_report.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "dsh/subagent_report.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/hooks/subagent_report.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/rotation_check.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/.dsh/hooks/rotation_check.py",
+      "mind": "STASH",
+      "source": "hive"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/rotation_fire.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/.dsh/hooks/rotation_fire.py",
+      "mind": "STASH",
+      "source": "hive"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/.dsh/hooks/dsh_transcript.py",
+      "mind": "STASH",
+      "source": "hive"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/contextual_retrieval.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/hooks/contextual_retrieval.py",
+      "mind": "STASH",
+      "source": "hive"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/hive_mind_env.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/hooks/hive_mind_env.py",
+      "mind": "STASH",
+      "source": "hive"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/hooks/save_notes.py",
+      "mind": "STASH",
+      "source": "hive"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/hooks/auto_remember.sh",
+      "mind": "STASH"
+    },
+    {
+      "staged": "stash/contextual_retrieval.sh",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/hooks/contextual_retrieval.sh",
+      "mind": "STASH"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.dsh/hooks/auto_remember.sh",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/hooks/auto_remember.sh",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.dsh/hooks/auto_remember.sh",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.dsh/hooks/auto_remember.sh",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.dsh/hooks/auto_remember.sh",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.dsh/hooks/dsh_transcript.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.dsh/hooks/save_notes.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/hooks/dsh_transcript.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/hooks/save_notes.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/torq/.dsh/role-hooks/dsh_transcript.py",
+      "mind": "TORQ"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/torq/.dsh/hooks/save_notes.py",
+      "mind": "TORQ"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/torq/.dsh/hooks/dsh_transcript.py",
+      "mind": "TORQ"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/auto_remember.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/torq/.dsh/hooks/auto_remember.py",
+      "mind": "TORQ"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/.dsh/role-hooks/dsh_transcript.py",
+      "mind": "STASH"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/stash/hooks/dsh_transcript.py",
+      "mind": "STASH"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/sprocket/.dsh/role-hooks/dsh_transcript.py",
+      "mind": "SPROCKET"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/sprocket/.dsh/hooks/save_notes.py",
+      "mind": "SPROCKET"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/sprocket/.dsh/hooks/dsh_transcript.py",
+      "mind": "SPROCKET"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/auto_remember.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/sprocket/.dsh/hooks/auto_remember.py",
+      "mind": "SPROCKET"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.dsh/hooks/save_notes.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.dsh/hooks/dsh_transcript.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.claude/hooks/save_notes.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.claude/hooks/auto_remember.sh",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.codex/hooks/save_notes.py",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/nagatha/.codex/hooks/auto_remember.sh",
+      "mind": "NAGATHA"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.claude/hooks/save_notes.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.claude/hooks/auto_remember.sh",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.codex/hooks/save_notes.py",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bob/.codex/hooks/auto_remember.sh",
+      "mind": "BOB"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/optimo/.dsh/role-hooks/dsh_transcript.py",
+      "mind": "OPTIMO"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/optimo/.dsh/hooks/save_notes.py",
+      "mind": "OPTIMO"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/optimo/.dsh/hooks/dsh_transcript.py",
+      "mind": "OPTIMO"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/auto_remember.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/optimo/.dsh/hooks/auto_remember.py",
+      "mind": "OPTIMO"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.dsh/hooks/save_notes.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.dsh/hooks/dsh_transcript.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.claude/hooks/save_notes.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.claude/hooks/auto_remember.sh",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.codex/hooks/save_notes.py",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/ada/.codex/hooks/auto_remember.sh",
+      "mind": "ADA"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.dsh/role-hooks/dsh_transcript.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.claude/hooks/save_notes.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.claude/hooks/auto_remember.sh",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.codex/hooks/save_notes.py",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/cypher/.codex/hooks/auto_remember.sh",
+      "mind": "CYPHER"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.dsh/hooks/save_notes.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.dsh/hooks/dsh_transcript.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.claude/hooks/save_notes.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.claude/hooks/auto_remember.sh",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.codex/hooks/save_notes.py",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/bilby/.codex/hooks/auto_remember.sh",
+      "mind": "BILBY"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/hatch/.dsh/role-hooks/dsh_transcript.py",
+      "mind": "HATCH"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/hatch/.dsh/hooks/save_notes.py",
+      "mind": "HATCH"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/hatch/.dsh/hooks/dsh_transcript.py",
+      "mind": "HATCH"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/auto_remember.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/Dev/hive_mind/minds/hatch/.dsh/hooks/auto_remember.py",
+      "mind": "HATCH"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/.claude/hooks/auto_remember.sh",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/.claude/hooks/save_notes.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.dsh/hooks/auto_remember.sh",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.dsh/hooks/dsh_transcript.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-mordecai/.claude/hooks/auto_remember.sh",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-mordecai/minds/mordecai/.dsh/hooks/auto_remember.sh",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-mordecai/minds/mordecai/.dsh/hooks/dsh_transcript.py",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "${HEX_HOST}",
+      "path": "~/hive-edge-mind-hex/minds/hex/.dsh/hooks/auto_remember.sh",
+      "mind": "HEX"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/dsh_transcript.py",
+      "source": "hive",
+      "host": "${HEX_HOST}",
+      "path": "~/hive-edge-mind-hex/minds/hex/.dsh/hooks/dsh_transcript.py",
+      "mind": "HEX"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "${HEX_HOST}",
+      "path": "~/hive-edge-mind-hex/minds/hex/.codex/hooks/auto_remember.sh",
+      "mind": "HEX"
+    },
+    {
+      "staged": "minds/harness/prompt_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-mordecai/.claude/hooks/save_notes.py",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-mordecai/minds/mordecai/.dsh/hooks/save_notes.py",
+      "mind": "MORDECAI"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.dsh/hooks/save_notes.py",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "minds/harness/dsh_hook_scripts/save_notes.py",
+      "source": "hive",
+      "host": "${HEX_HOST}",
+      "path": "~/hive-edge-mind-hex/minds/hex/.dsh/hooks/save_notes.py",
+      "mind": "HEX"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/Storage/hive-edge-mind-skippy/minds/skippy/.codex/hooks/auto_remember.sh",
+      "mind": "SKIPPY"
+    },
+    {
+      "staged": "minds/harness/stop_hook_scripts/auto_remember.sh",
+      "source": "hive",
+      "host": "local",
+      "path": "~/.codex/hooks/auto_remember.sh",
+      "mind": "SKIPPY"
+    }
+  ],
+  "hive_dir": "~/Storage/Dev/hive_mind"
+}

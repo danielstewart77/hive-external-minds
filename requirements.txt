@@ -1,0 +1,57 @@
+# Core
+claude-code-sdk>=0.0.25
+python-dotenv
+cryptography>=46.0.7
+requests>=2.33.0
+pyyaml
+requests
+openai
+anthropic
+setuptools<81
+
+# MCP
+mcp[cli]
+
+# Browser automation
+playwright
+
+# Dev tooling
+pip-audit
+pytest
+pytest-asyncio
+mypy
+ruff
+
+# Gateway server
+fastapi
+uvicorn[standard]
+aiohttp
+
+# Vector operations (Lucent)
+numpy
+
+# External integrations
+dateparser
+
+# The Telegram and Discord surfaces, shared by every mind. They live in
+# hive-mind (modules/hive-surfaces) and install alone, at a named version,
+# never from a moving branch. `discord.py` and `python-telegram-bot` arrive
+# with it and are deliberately not repeated here: two declarations of one
+# dependency is how a mind ends up on a different telegram than the core was
+# tested on.
+#
+# Moving to a newer version is this one line, then `pip install -r
+# requirements.txt` (scripts/upgrade-surfaces.sh does both steps' second half).
+#
+# PINNED TO A COMMIT. Version 0.3.2 is hive-mind's story 1079 (pull request
+# 495, tag `hive-surfaces-v0.3.2`): a message a bot received is never dropped
+# silently. The send that opens an answer is retried through a passing network
+# failure, and a message that still cannot be handed to the mind is logged as
+# an error and told to the person on the same chat. No wheel release is built
+# for the tag (no workflow runs on these repositories), so the line names the
+# commit the tag points at.
+hive-surfaces @ git+https://github.com/danielstewart77/hive-mind.git@42cc4c38783b61c567c107fa375e274c61c6c0c4#subdirectory=modules/hive-surfaces
+
+# Remote Admin SSH bridge
+paramiko>=3.0
+

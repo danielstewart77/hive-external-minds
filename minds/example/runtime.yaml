@@ -1,0 +1,75 @@
+# Example mind — the edge mind's one contract file.
+#
+# `setup.sh` copies minds/example/ to minds/<your-mind>/ and fills this in;
+# you can also copy and edit it by hand. Identity and soul prose live in the
+# hive's knowledge graph, not here. Secrets (tokens, chat ids) live in .env.
+
+name: example
+# Stamped by setup.sh (uuidgen). Every write to the hive's memory carries
+# this id; the display name above is never written there.
+mind_id: <generated-uuid>
+# The user this mind belongs to: their lowercase username on the hive
+# console. Stamped by setup.sh (--owner). Every mind has exactly one owner,
+# and comms refuses to register a mind it has never seen that names none.
+# Once registered, only an admin moves a mind to another owner; naming a
+# different one here gets the registration refused.
+owner: <owner-username>
+description: "Example — starter edge mind."
+
+# Deployment profile. Sentinel adds a companion security-monitoring bundle
+# managed separately from this generic mind runtime.
+#   standard — one connected mind runtime
+#   sentinel — mind runtime plus hive-sentinel, telemetry, and observability
+profile: standard
+
+# What this mind is allowed to be on this machine.
+#   operator  — full host access by design: the mind operates the machine.
+#   sandboxed — a connected mind on this machine without the operator posture.
+role: sandboxed
+
+# How the mind runs on this machine. setup.sh emits the matching installer.
+#   systemd      — bare-metal Linux service (deploy/<name>.service)
+#   container    — Docker container (docker-compose.yml)
+#   windows-task — logon-triggered Windows scheduled task (deploy/<name>-task.xml)
+deployment: systemd
+
+# The harness new conversations start on, by mind_templates/ basename. The
+# mind server runs every adapter side by side and each conversation names its
+# own, so a conversation can switch harness without this changing. Set it with
+# a default_model that harness offers, in one write.
+#   claude_cli — Claude Code CLI (stream-json turns + tmux browser terminal)
+#   codex_cli  — Codex CLI (one `codex exec --json` subprocess per turn)
+#   dsh_cli    — dsh (one process per turn, through the inference proxy)
+harness: claude_cli
+
+# Where this mind's inference goes. Orthogonal to the harness: either CLI runs
+# against ollama, and both keep the browser terminal either way. The provider's
+# env block lives in config.yaml; this names which one to apply.
+#   anthropic — claude_cli only
+#   openai    — codex_cli only
+#   ollama    — either harness
+provider: anthropic
+default_model: claude-sonnet-5
+mind_server_port: 8421
+
+# Surface bots run in-process by launch_mind_server_and_bots.py. An empty
+# list means the mind is reachable only through hive-comms (e.g. its bot
+# runs in the hive's own stack instead).
+surfaces:
+  - telegram
+
+soul_file: souls/example.md
+
+# The rotation threshold. A file with no line means 100, which is no early
+# rotation at all, so a new mind starts with one: thirty, Daniel 2026-11-17,
+# "for now". The mind's Settings card on the console changes it. The figure
+# for new minds is also written in, and changes together with:
+#   NEW_MIND_ROTATION_THRESHOLD_PERCENT in setup.sh, and README.md (this repo)
+#   NEW_MIND_ROTATION_THRESHOLD_PERCENT in hive, src/configuration_data.py
+#   NEW_MIND_ROTATION_THRESHOLD_PERCENT in hive-mind installer/steps.py, and
+#     that repo's minds/example/runtime.yaml and docs/multi-mind-architecture.md
+#   the create-mind and add-mind skills in the hivemind plugin
+#
+# Percentage of the conversation model's context window at which
+# the next safe check may begin the existing handover.
+rotation_threshold_percent: 30
