@@ -1,6 +1,6 @@
 ---
 name: plan-feature
-description: Turn a feature Daniel wants into a planned feature on the hive board — requirements interrogated one question at a time and read back for approval, then a short high-level list of the behaviours tests must protect, read back too, then split into stories ordered for parallel work, each written by its own delegate. States behaviour only and never reads the codebase; that is /code's first phase. Trigger when Daniel asks for a feature to be planned, broken into stories, or added to the backlog as more than a single piece of work; and before any build begins.
+description: Turn a feature Daniel wants into a planned feature on the hive board — requirements interrogated one question at a time and read back once for approval as the behaviours the build must deliver and its tests must protect, then split into stories ordered for parallel work, each written by its own delegate. States behaviour only and never reads the codebase; that is /code's first phase. Trigger when Daniel asks for a feature to be planned, broken into stories, or added to the backlog as more than a single piece of work; and before any build begins.
 user-invocable: true
 ---
 
@@ -11,9 +11,11 @@ Planning ends with rows on the board, not with a document. `board` below is
 `/backlog` carries its full surface. A feature needs an epic to hang from —
 if Daniel has not named one, ask which, and ask nothing else in that turn.
 
-This is where the specification is agreed. There are exactly two stops, both
-here: the requirements read-back in phase 2 and the protected-behaviour list
-in phase 3.
+This is where the specification is agreed. There is exactly one stop, and it
+is here: the requirements read-back in phase 2. Every approved requirement is
+also a behaviour tests must protect — there is no second list (Daniel,
+2026-12-31: "Every requirement should be a protected behavior and therefore
+be everything that is needed to create tests.").
 `/code` runs autonomously from what this skill wrote down and comes back to
 Daniel only on a problem it cannot decide — so a requirement left vague here
 is a requirement nobody asks about before it is built.
@@ -61,73 +63,47 @@ Stop when the next question would only confirm something already answered.
 
 ## 2. Read back the requirements
 
-Numbered. Non-technical. Each one an outcome Daniel can check himself
-without reading code:
+Numbered. Non-technical. Each one a statement of what the system **does** —
+something looked up, decided, selected, stored, refused, shown or returned —
+that Daniel can check himself without reading code:
 
 ```
 1. There is a page that shows the current configuration.
 2. The configuration page has a button that refreshes the data.
 3. Refreshing shows values as of the moment the button was pressed.
+4. A request without a valid token is refused rather than served.
 ```
 
 Not "add a GET /config route", not "wire the refresh handler to the store".
 If a requirement needs a technical word to state, it is two requirements or
 it is an implementation detail that does not belong on the list.
 
-**Stop here and wait for Daniel's approval.** Nothing goes on the board and
-no test is described until he has signed this list off. This is the first
-of exactly two stops, and both of them are in this skill.
+**The requirement list is the list of protected behaviours.** `/code` designs
+its tests from these sentences and from nothing else, so write each one as
+the behaviour whose silent breakage would hurt: say what happens, to what,
+and under which condition ("an agent that has an icon shows that agent's
+icon"), not that a thing exists. A requirement vague enough to be satisfied
+two ways will be tested the wrong way.
 
-## 3. Name the behaviours tests must protect
+You are not writing tests and you are not describing tests. Judging a test is
+reading the code — can it import and call the thing, would it fail if the
+behaviour broke — and none of that is answerable from here. The test standard
+lives inside `/code`. There is no quota either way: one test may protect
+several requirements, and a requirement may need more than one.
 
-**You are not writing tests and you are not describing tests.** You name a
-short, high-level list of behaviours worth protecting against future change,
-Daniel approves that list, and `/code` turns each one into whatever test
-actually protects it. Judging a test is reading the code — can it import and
-call the thing, would it fail if the behaviour broke, does it pass for the
-wrong reason — and none of that is answerable from here. The test standard
-lives inside `/code`, in that skill's own directory, because `/code` is the
-only place tests are designed; it is not this skill's to read or to apply.
+Some requirements no test can reach, and they stay on the list all the same:
+an appearance ("the button is green"), a rule a mind follows rather than code
+enforces, a change to a skill, a document or a configuration value, and
+anything only true against a live service. Never drop one to keep the list
+testable and never bend one into something testable. `/code` verifies each of
+those by running it or looking at it and names it at ship time as checked by
+hand.
 
-A protected behaviour is a statement about what the system does that you can
-believe has a code path behind it: something looked up, decided, selected,
-stored, refused or returned. Daniel's own example — when an agent has an
-icon, that agent's icon is the one shown. Behind that there is a path taking
-an agent id and returning its icon, and a path like that can be wrapped. That
-is the test: not whether it is the right behaviour, but whether something in
-the code plausibly *does* it.
+**Stop here and wait for Daniel's approval.** Nothing goes on the board until
+he has signed this list off. This is the only stop in the whole build;
+nothing after it asks him anything.
 
-**High level, and few.** Three to five for most features. Not one per
-requirement, not one per story. If the list starts reading like a checklist
-of every approved outcome, it has turned into a test list and has gone too
-far down; pull back up to the handful of behaviours whose silent breakage
-would actually hurt.
-
-Read them back numbered, as plain sentences:
-
-```
-1. An agent that has an icon shows that agent's icon.
-2. A spawn always resumes the conversation it was given, never a new one.
-3. A request without a valid token is refused rather than served.
-```
-
-What does not belong on the list: appearance, since "the button is green" has
-no code path to wrap (though "the button turns green once the save succeeds"
-does); anything phrased as a function, route, file or module; and anything
-only true at runtime against a real service, which `/code` verifies by
-running it and reports at ship time.
-
-When a change warrants no protected behaviours at all — a skill, a document,
-a configuration value, a removal — say so in a sentence with the reason.
-
-**Stop here and wait for Daniel's approval.** This is the second and last
-stop in the whole build; nothing after it asks him anything. `/code` may
-later report that a behaviour on this list cannot be reached by a test. That
-is a legitimate answer and it is reported at ship time, not a defect in this
-list — but a test protecting a behaviour he never approved does not get
-written, which is why the list is his to sign.
-
-## 4. Split it into stories
+## 3. Split it into stories
 
 A story is one behaviour, buildable and verifiable on its own. Split on
 behaviour rather than on layer: a story that ships a schema with no caller
@@ -152,36 +128,36 @@ against the real code and reorders the stories when the dependencies
 disagree with this one. Say which you believe are parallel and why, because
 the order is what decides whether this feature takes a day or a week.
 
-Assign every approved protected behaviour to the story that delivers it. A
-protected behaviour reaching no story is a behaviour nobody protects, and a
+Assign every approved requirement to the story that delivers it. A
+requirement reaching no story is a behaviour nobody builds or protects, and a
 story carrying none says so explicitly.
 
-## 5. Diagram the feature's logic
+## 4. Diagram the feature's logic
 
 If the feature expresses complex logic — more than one condition, decision
 or action — add a mermaid diagram of that logic to the feature's
 description. A linear feature gets no diagram; a diagram of a straight line
 is noise.
 
-## 6. Diagram the build order
+## 5. Diagram the build order
 
 Always. One mermaid diagram of the stories, showing what runs in parallel
 and what must wait on what. Parallel stories share a rank; a dependency is
 an edge, and every edge carries the reason it exists.
 
-## 7. Hand each story to a delegate
+## 6. Hand each story to a delegate
 
 Create the feature on the board first (`board create feature --title T
 --epic <id> --description D`; `<id>` is the row's board id, the one
 `board list` prints as `id`, not its backlog number), with the approved numbered requirements and
 both diagrams in its description. Then give one delegate per story the brief
 in `briefs/write-a-story.md`, filled in with the feature id, the story's
-behaviour, its place in the order and what it waits on, and the protected
-behaviours assigned to it. Run them at once — that is the point of having split the
+behaviour, its place in the order and what it waits on, and the approved
+requirements assigned to it, with their numbers. Run them at once — that is the point of having split the
 work.
 
-The board is the only thing `/code` reads. A protected behaviour that does
-not reach a story description is a behaviour nobody tests.
+The board is the only thing `/code` reads. A requirement that does not
+reach a story description is a behaviour nobody builds and nobody tests.
 
 When they return, read what they wrote: a delegate that misunderstood a
 story writes a plausible row, and the board is what gets built from.
